@@ -1,0 +1,261 @@
+/*
+ * ============================================================================
+ * index.css — Global Design Tokens, Resets & Shared UI Components
+ * ============================================================================
+ *
+ * This stylesheet defines the application's design system. It is imported once
+ * in main.jsx and provides:
+ *
+ *   1. Font imports        — VT323 (logo), Inter (body text)
+ *   2. CSS custom props    — Color palette, spacing scale, radii, nav height
+ *   3. Global reset        — Box-sizing, margin/padding reset
+ *   4. Base element styles — Body, headings, links, buttons
+ *   5. Shared UI classes   — Buttons, cards, badges, navigation, layout helpers
+ *   6. Animations          — Reusable keyframe animations
+ *
+ * MAINTAINER NOTES:
+ *   - All colors, spacing, and radii should use CSS variables defined in :root.
+ *   - Page-specific styles live in their own CSS files under /pages/.
+ *   - New shared components should be added here with a section comment.
+ * ============================================================================
+ */
+
+/* ── Font Imports ── */
+/* Orbitron: geometric/futuristic font used exclusively for the "QBA" logo.
+ * Installed as a system font — no @import needed. */
+/* Inter: clean sans-serif used for all body text and UI elements */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Design Tokens (CSS Custom Properties) ── */
+:root {
+  /* Typography */
+  --font-primary: 'Inter', sans-serif;
+  --font-logo: 'Orbitron', sans-serif;
+
+  /* Brand Colors */
+  --color-primary: #08c4ac;       /* Teal — primary actions, active states */
+  --color-primary-dark: rgb(0, 150, 150);   /* Darker teal — hover states */
+
+  /* Surface Colors (dark theme) */
+  --color-bg: rgb(33, 33, 33);             /* Page background */
+  --color-surface: #2b2b2b;                /* Cards, panels */
+  --color-surface-hover: #3a3a3a;          /* Hovered cards */
+
+  /* Text Colors */
+  --color-text: #ffffff;                    /* Primary text */
+  --color-text-muted: #a0a0a0;             /* Secondary / hint text */
+
+  /* Semantic Colors */
+  --color-danger: #E53E3E;                 /* Errors, destructive actions */
+  --color-success: #38A169;                /* Confirmations, success states */
+
+  /* Spacing Scale (8px base) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+
+  /* Border Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Layout */
+  --nav-height: 60px;                      /* Bottom navigation bar height */
+}
+
+
+/* ── Global Reset ── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+
+/* ── App Container (Mobile-First Shell) ── */
+/* Constrains the app to 600px max width to simulate a mobile viewport on desktop */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;            /* dynamic viewport height for mobile browsers */
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: var(--color-bg);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow-x: hidden;
+}
+
+
+/* ── Base Element Styles ── */
+h1, h2, h3, h4 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+
+/* ── Button Components ── */
+/* Primary: filled teal button for main actions (Submit, Save) */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #000;
+  font-weight: 600;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.btn-primary:hover,
+.btn-primary:active {
+  background-color: var(--color-primary-dark);
+}
+
+/* Secondary: outlined teal button for secondary actions (Edit, Cancel) */
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-primary);
+  font-weight: 600;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  width: 100%;
+  border: 2px solid var(--color-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.btn-secondary:hover,
+.btn-secondary:active {
+  background-color: rgba(8, 196, 172, 0.1);
+}
+
+
+/* ── Card Component ── */
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ── Badge Component ── */
+/* Small pill-shaped label for roles, statuses, etc. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge.success {
+  background-color: rgba(56, 161, 105, 0.2);
+  color: #4ade80;
+}
+
+.badge.pending {
+  background-color: rgba(160, 160, 160, 0.2);
+  color: #a0a0a0;
+}
+
+
+/* ── Layout Utilities ── */
+
+/* Main content area — sits above the fixed bottom nav */
+.view-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+  padding-bottom: calc(var(--nav-height) + var(--space-3));
+  overflow-y: auto;
+}
+
+/* Standard page header (title + subtitle) */
+.screen-header {
+  margin-bottom: var(--space-3);
+}
+
+.screen-header p {
+  color: var(--color-text-muted);
+}
+
+
+/* ── Bottom Navigation Bar ── */
+/* Fixed at the bottom of the app shell; shows role-specific tabs */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background-color: var(--color-surface);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  z-index: 100;
+}
+
+/* Individual nav tab (icon + label) */
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  flex: 1;
+  padding: 8px 0;
+}
+
+/* Highlighted state when the tab matches the current route */
+.nav-item.active {
+  color: var(--color-primary);
+}
+
+
+/* ── Shared Animations ── */
+/* Subtle slide-up entrance used on all page transitions */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out forwards;
+}

@@ -1,0 +1,121 @@
+/*
+ * ============================================================================
+ * AdminDashboard.css — Admin Demand Dashboard Styles
+ * ============================================================================
+ *
+ * Styles for the admin bar chart page, including:
+ *   - Chart card container
+ *   - Loading / error / empty states
+ *   - Custom tooltip (Recharts override)
+ *
+ * MAINTAINER NOTES:
+ *   - The chart uses Recharts' ResponsiveContainer — the `.chart-container`
+ *     class provides the height constraint (min-height: 260px)
+ *   - Tooltip styles override Recharts' default with our dark theme
+ * ============================================================================
+ */
+
+/* ── Page Container ── */
+.admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+
+/* ── Chart Card ── */
+/* Rounded dark card containing the chart header + bar chart */
+
+.chart-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  flex: 1;                           /* Fills remaining vertical space */
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-header {
+  margin-bottom: var(--space-2);
+}
+
+.chart-header h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Height constraint for the Recharts ResponsiveContainer */
+.chart-container {
+  flex: 1;
+  min-height: 260px;
+}
+
+
+/* ── Loading / Error / Empty States ── */
+
+.chart-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  min-height: 200px;
+}
+
+.chart-state p {
+  font-size: 14px;
+}
+
+.chart-error {
+  color: var(--color-danger);
+}
+
+/* Spinner animation used by Loader2 icon */
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+
+/* ── Custom Tooltip ── */
+/* Dark-themed tooltip shown on bar hover (overrides Recharts default) */
+
+.custom-tooltip {
+  background-color: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 14px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Time label at the top of the tooltip */
+.tooltip-time {
+  margin: 0 0 6px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+/* Row with colored dot + value */
+.tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-bottom: 2px;
+}
+
+/* Small circle matching the bar color */
+.tooltip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}

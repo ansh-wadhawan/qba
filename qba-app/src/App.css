@@ -1,0 +1,64 @@
+/*
+ * ============================================================================
+ * App.css — Login Screen & Logo Styles
+ * ============================================================================
+ *
+ * Styles for the login (role-selection) screen shown to unauthenticated users.
+ * The logo uses the VT323 retro font defined via --font-logo in index.css.
+ *
+ * MAINTAINER NOTES:
+ *   - The login screen is full-height and vertically centered.
+ *   - The logo glow effect uses text-shadow with the primary color.
+ * ============================================================================
+ */
+
+/* ── Login Screen Layout ── */
+/* Full-viewport centered layout for the unauthenticated landing page */
+.login-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 24px;
+  min-height: 100vh;
+  justify-content: center;
+}
+
+/* ── Logo ── */
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+/* "QBA" text rendered in VT323 with a glowing teal text-shadow */
+.logo-text {
+  font-family: var(--font-logo);
+  font-size: 80px;
+  color: var(--color-primary);
+  text-shadow: 0 0 20px rgba(8, 196, 172, 0.3);
+  letter-spacing: 4px;
+}
+
+/* ── Login Content ── */
+.login-content {
+  color: var(--color-primary);
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.login-content h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.login-content p {
+  font-size: 16px;
+}
+
+/* ── Login Action Buttons ── */
+/* Pushed to the bottom of the screen via margin-top: auto */
+.login-actions {
+  margin-top: auto;
+  padding-bottom: 32px;
+}

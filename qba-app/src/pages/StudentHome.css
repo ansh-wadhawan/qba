@@ -1,0 +1,326 @@
+/*
+ * ============================================================================
+ * StudentHome.css — Student Dashboard Styles
+ * ============================================================================
+ *
+ * Styles for the student/CR schedule submission page, including:
+ *   - Status card (pending / confirmed states)
+ *   - Horizontal single-row Gantt chart
+ *   - Schedule bar variants (draft, confirmed, dragging)
+ *   - Action button container
+ *
+ * NAMING CONVENTION:
+ *   - `.schedule-*` prefix for all Gantt-related elements
+ *   - `.status-*` prefix for the status card
+ *   - Bar modifier classes: `.pending`, `.confirmed`, `.dragging`
+ *
+ * MAINTAINER NOTES:
+ *   - Bar colors use the CSS variables from index.css (--color-primary, --color-success)
+ *   - The `.locked` class on the track-area prevents cursor/drag when confirmed
+ * ============================================================================
+ */
+
+/* ── Page Container ── */
+.student-home {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  user-select: none;                /* Prevent text selection during drag */
+  -webkit-user-select: none;
+}
+
+
+/* ── Status Card ── */
+/* Shows "Pending Submission" or "Confirmed for Today" at the top */
+
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+  transition: all 0.3s ease;       /* Smooth transition between states */
+}
+
+/* Pending state — grey border accent */
+.status-card.pending {
+  background-color: var(--color-surface);
+  border-left: 4px solid var(--color-text-muted);
+}
+.status-card.pending .status-icon {
+  color: var(--color-text-muted);
+}
+
+/* Confirmed state — green border accent */
+.status-card.confirmed {
+  background-color: rgba(56, 161, 105, 0.1);
+  border-left: 4px solid var(--color-success);
+}
+.status-card.confirmed .status-icon {
+  color: var(--color-success);
+}
+
+.status-text h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.status-text p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+
+/* ── Schedule Gantt Container ── */
+/* Wraps the title, hint text, and the Gantt chart */
+
+.schedule-gantt-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-3);
+}
+
+.schedule-gantt-container h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+/* Teal hint text below the section title */
+.gantt-hint {
+  font-size: 13px;
+  color: var(--color-primary);
+  margin-bottom: var(--space-2);
+}
+
+
+/* ── Gantt Chart (the rounded card) ── */
+
+.schedule-gantt {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  padding: 8px 12px;
+}
+
+
+/* ── Time Axis Header ── */
+/* Row of hour labels (4:00, 6:00, ..., 22:00) above the track */
+
+.schedule-gantt-header {
+  display: flex;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Empty spacer matching the day label column width */
+.schedule-day-label-header {
+  min-width: 56px;
+  flex-shrink: 0;
+}
+
+.schedule-gantt-axis {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.schedule-hour-tick {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  text-align: left;
+}
+
+.schedule-hour-tick span {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+  padding-left: 4px;
+  white-space: nowrap;
+}
+
+
+/* ── Day Row ── */
+/* Single row containing the day label + draggable track */
+
+.schedule-gantt-row {
+  display: flex;
+  align-items: stretch;
+  min-height: 64px;
+}
+
+.schedule-day-label {
+  min-width: 56px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.schedule-day-label span:first-child {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Small teal text showing the selected time range */
+.schedule-time-badge {
+  font-size: 10px;
+  color: var(--color-primary);
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+
+/* ── Track Area ── */
+/* The draggable area where users create schedule bars */
+
+.schedule-track-area {
+  flex: 1;
+  position: relative;
+  cursor: crosshair;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+/* When schedule is confirmed, disable the drag cursor */
+.schedule-track-area.locked {
+  cursor: default;
+}
+
+
+/* ── Grid Lines ── */
+/* Thin vertical lines at each hour mark */
+
+.schedule-grid-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.04);
+  pointer-events: none;             /* Click through to track area */
+}
+
+
+/* ── Schedule Bar ── */
+/* The colored bar representing the selected time range */
+
+.schedule-bar {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  z-index: 1;
+  min-width: 0;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+/* Draft (pending) bar — teal with solid border */
+.schedule-bar.pending {
+  background: linear-gradient(135deg, rgba(8, 196, 172, 0.25) 0%, rgba(8, 196, 172, 0.1) 100%);
+  border: 1px solid rgba(8, 196, 172, 0.4);
+  box-shadow: 0 2px 8px rgba(8, 196, 172, 0.12);
+}
+
+/* Confirmed bar — green with solid border */
+.schedule-bar.confirmed {
+  background: linear-gradient(135deg, rgba(56, 161, 105, 0.3) 0%, rgba(56, 161, 105, 0.15) 100%);
+  border: 1px solid rgba(56, 161, 105, 0.5);
+  box-shadow: 0 2px 8px rgba(56, 161, 105, 0.15);
+}
+
+/* Active drag preview — teal with dashed border + pulse animation */
+.schedule-bar.dragging {
+  background: linear-gradient(135deg, rgba(8, 196, 172, 0.3) 0%, rgba(8, 196, 172, 0.15) 100%);
+  border: 1px dashed rgba(8, 196, 172, 0.6);
+  box-shadow: 0 2px 12px rgba(8, 196, 172, 0.2);
+  animation: pulse-schedule 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-schedule {
+  from { opacity: 0.8; }
+  to   { opacity: 1; }
+}
+
+
+/* ── Bar Label ── */
+
+.schedule-bar-label {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.schedule-bar.pending .schedule-bar-label   { color: var(--color-primary); }
+.schedule-bar.confirmed .schedule-bar-label { color: var(--color-success); }
+.schedule-bar.dragging .schedule-bar-label  { color: var(--color-primary); }
+
+
+/* ── Remove (✕) Button ── */
+/* Hidden by default, appears on bar hover */
+
+.schedule-bar-remove {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  margin-left: 6px;
+  transition: all 0.15s;
+  opacity: 0;                       /* Hidden until parent hover */
+}
+
+.schedule-bar:hover .schedule-bar-remove {
+  opacity: 1;
+}
+
+.schedule-bar-remove:hover {
+  background: rgba(229, 62, 62, 0.3);
+  color: var(--color-danger);
+}
+
+
+/* ── Empty State Hint ── */
+
+.schedule-empty-hint {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.15);
+  padding-left: 12px;
+  pointer-events: none;             /* Click through to track area */
+}
+
+
+/* ── Action Button Container ── */
+/* Pushed to the bottom via margin-top: auto */
+
+.action-container {
+  margin-top: auto;
+}
+
+.screen-header
+{
+  color: var(--color-primary);
+}

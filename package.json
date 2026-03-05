@@ -1,0 +1,23 @@
+{
+  "name": "qba-backend",
+  "version": "1.0.0",
+  "description": "Quicktec Bus App — backend API for managing campus bus schedules, student timelines, and admin dashboards.",
+  "license": "MIT",
+  "scripts": {
+    "start": "concurrently \"node server.js\" \"npm run dev --prefix qba-app\"",
+    "dev": "concurrently \"node --watch server.js\" \"npm run dev --prefix qba-app\"",
+    "server": "node --watch server.js",
+    "client": "npm run dev --prefix qba-app"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "google-auth-library": "^10.6.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.2.3"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

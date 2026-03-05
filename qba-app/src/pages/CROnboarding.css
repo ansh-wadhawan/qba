@@ -1,0 +1,461 @@
+/*
+ * ============================================================================
+ * CROnboarding.css — CR Sign-In & Onboarding Wizard Styles
+ * ============================================================================
+ *
+ * Styles for the 4-step CR onboarding flow:
+ *   Step 1: Entry screen (logo + Google button)
+ *   Step 2: Mock Google OAuth (loading + account cards)
+ *   Step 3: Section selection (search + grid)
+ *   Step 4: Success transition (checkmark animation)
+ *
+ * NAMING CONVENTION:
+ *   - `.onb-*` prefix for all onboarding elements
+ *   - Step animations: `.animate-step-right` / `.animate-step-left`
+ *
+ * MAINTAINER NOTES:
+ *   - All colors use CSS variables from index.css
+ *   - The Google button uses white background (intentionally breaks dark theme
+ *     to match real Google OAuth button styling)
+ * ============================================================================
+ */
+
+/* ── Onboarding Container ── */
+.cr-onboarding {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+/* ── Step Container ── */
+/* Each step fills the full screen and handles its own layout */
+.onb-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  padding-top: 16px;
+}
+
+
+/* ── Step Transition Animations ── */
+
+/* Forward (slide in from right) */
+.animate-step-right {
+  animation: slideFromRight 0.3s ease-out forwards;
+}
+
+@keyframes slideFromRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Backward (slide in from left) */
+.animate-step-left {
+  animation: slideFromLeft 0.3s ease-out forwards;
+}
+
+@keyframes slideFromLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+
+/* ── Back Button ── */
+.onb-back {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  padding: 8px 0;
+  margin-bottom: 8px;
+  width: fit-content;
+  transition: color 0.15s;
+}
+
+.onb-back:hover {
+  color: var(--color-text);
+}
+
+
+/* ══════════════════════════════════════════════════════════════════ */
+/* Step 1: Entry Screen                                             */
+/* ══════════════════════════════════════════════════════════════════ */
+
+/* Logo area */
+.onb-logo {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0 32px;
+}
+
+/* Hero text */
+.onb-hero {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.onb-hero h1 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.onb-hero p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+
+/* ── Google Sign-In Button ── */
+/* White background to match Google's official button styling */
+.btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 24px;
+  background-color: #fff;
+  color: #3c4043;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  border: 1px solid #dadce0;
+  transition: all 0.2s;
+  font-family: var(--font-primary);
+}
+
+.btn-google:hover {
+  background-color: #f8f9fa;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ── Actions Container ── */
+/* Pushed to the bottom of the step */
+.onb-actions {
+  margin-top: auto;
+  padding-bottom: 24px;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════ */
+/* Step 2: Mock Google OAuth                                        */
+/* ══════════════════════════════════════════════════════════════════ */
+
+.onb-google-picker {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 32px;
+}
+
+.onb-google-picker h2 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.onb-subtitle {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-bottom: 24px;
+}
+
+
+/* ── Loading Spinner ── */
+.onb-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 16px;
+}
+
+.onb-loading p {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+/* Rotate animation for the Loader2 icon */
+.spinner {
+  animation: spin 1s linear infinite;
+  color: var(--color-primary);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+
+/* ── Account List ── */
+.onb-account-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Individual account card (clickable) */
+.onb-account-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  width: 100%;
+  text-align: left;
+  transition: all 0.15s;
+}
+
+.onb-account-card:hover {
+  background-color: var(--color-surface-hover);
+}
+
+/* Account avatar circle */
+.onb-account-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.onb-account-avatar.small {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
+.onb-account-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.onb-account-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.onb-account-email {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.onb-account-arrow {
+  margin-left: auto;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+/* Hint text at the bottom of the OAuth screen */
+.onb-google-hint {
+  margin-top: auto;
+  padding-bottom: 24px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.2);
+  text-align: center;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════ */
+/* Step 3: Section Selection                                        */
+/* ══════════════════════════════════════════════════════════════════ */
+
+/* Signed-in user badge at the top */
+.onb-signed-in-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background-color: var(--color-surface);
+  border-radius: 999px;
+  width: fit-content;
+  margin-bottom: 24px;
+}
+
+.onb-signed-in-badge span {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.onb-section-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.onb-section-content h2 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+
+/* ── Search Input ── */
+.onb-search-wrapper {
+  position: relative;
+  margin: 16px 0;
+}
+
+.onb-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.onb-search-input {
+  width: 100%;
+  padding: 12px 12px 12px 40px;
+  background-color: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: 14px;
+  font-family: var(--font-primary);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.onb-search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.onb-search-input:focus {
+  border-color: var(--color-primary);
+}
+
+
+/* ── Section Grid ── */
+.onb-section-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  overflow-y: auto;
+  max-height: 340px;
+  padding-bottom: 8px;
+}
+
+/* Section card */
+.onb-section-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 8px;
+  background-color: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  transition: all 0.15s;
+  position: relative;
+}
+
+.onb-section-card:hover {
+  background-color: var(--color-surface-hover);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Selected state — teal accent */
+.onb-section-card.selected {
+  background-color: rgba(8, 196, 172, 0.1);
+  border-color: var(--color-primary);
+}
+
+.onb-section-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.onb-section-card.selected .onb-section-name {
+  color: var(--color-primary);
+}
+
+.onb-section-check {
+  color: var(--color-primary);
+}
+
+/* No results text */
+.onb-no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 24px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+
+/* ══════════════════════════════════════════════════════════════════ */
+/* Step 4: Success Transition                                       */
+/* ══════════════════════════════════════════════════════════════════ */
+
+.onb-success {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-bottom: 48px;
+}
+
+/* Animated checkmark icon */
+.onb-success-icon {
+  color: var(--color-success);
+  margin-bottom: 24px;
+  animation: scaleIn 0.5s ease-out forwards;
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.3); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.onb-success h1 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.onb-success p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+/* Section name badge on success screen */
+.onb-section-badge {
+  display: inline-block;
+  padding: 6px 20px;
+  background-color: rgba(8, 196, 172, 0.12);
+  border: 1px solid rgba(8, 196, 172, 0.3);
+  border-radius: 999px;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* "Redirecting automatically..." hint */
+.onb-auto-hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.2);
+  margin-top: 12px;
+}
