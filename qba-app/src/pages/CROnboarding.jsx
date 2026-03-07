@@ -40,7 +40,7 @@ const SECTIONS = [
 
 /* ── Component ── */
 
-const CROnboarding = ({ user, token, updateUser }) => {
+const CROnboarding = ({ user, token, updateUser, logout }) => {
   const navigate = useNavigate();
 
   const [step, setStep] = useState(1);
@@ -108,7 +108,7 @@ const CROnboarding = ({ user, token, updateUser }) => {
     <div className="cr-onboarding">
       {step === 1 && (
         <div className={`onb-step animate-step-${slideDir}`} key="step1">
-          <button className="onb-back" onClick={() => navigate('/dashboard')}>
+          <button className="onb-back" onClick={() => { logout(); navigate('/login', { replace: true }); }}>
             <ArrowLeft size={20} />
           </button>
 

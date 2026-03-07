@@ -438,7 +438,7 @@ function App() {
           path="/onboarding/student"
           element={
             user
-              ? <StudentOnboarding user={user} token={token} updateUser={updateUser} />
+              ? <StudentOnboarding user={user} token={token} updateUser={updateUser} logout={logout} />
               : <Navigate to="/login" replace />
           }
         />
@@ -448,7 +448,7 @@ function App() {
           path="/onboarding/cr"
           element={
             user
-              ? <CROnboarding user={user} token={token} updateUser={updateUser} />
+              ? <CROnboarding user={user} token={token} updateUser={updateUser} logout={logout} />
               : <Navigate to="/login" replace />
           }
         />

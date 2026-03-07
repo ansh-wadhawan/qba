@@ -41,7 +41,7 @@ const CLASSES = [
 
 /* ── Component ── */
 
-const StudentOnboarding = ({ user, token, updateUser }) => {
+const StudentOnboarding = ({ user, token, updateUser, logout }) => {
   const navigate = useNavigate();
 
   const [step, setStep] = useState(1);
@@ -109,7 +109,7 @@ const StudentOnboarding = ({ user, token, updateUser }) => {
     <div className="cr-onboarding">
       {step === 1 && (
         <div className={`onb-step animate-step-${slideDir}`} key="step1">
-          <button className="onb-back" onClick={() => navigate('/login')}>
+          <button className="onb-back" onClick={() => { logout(); navigate('/login', { replace: true }); }}>
             <ArrowLeft size={20} />
           </button>
 
