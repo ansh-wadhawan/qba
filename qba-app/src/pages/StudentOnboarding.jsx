@@ -29,12 +29,13 @@ import './CROnboarding.css';
 /* ── Constants ── */
 
 const CLASSES = [
-  'CSE-A', 'CSE-B', 'CSE-C',
-  'ECE-A', 'ECE-B',
-  'EEE-A',
-  'ME-A', 'ME-B',
-  'CE-A',
-  'IT-A', 'IT-B',
+  'CSE-A-1', 'CSE-B-1', 'CSE-C-1',
+  'CSE-A-2', 'CSE-B-2', 'CSE-C-2',
+  'ECE-A-1', 'ECE-B-1',
+  'ECI-A-2', 'ECI-B-2',
+  'CSA-1', 'CSA-2',
+  'CSH-1', 'CSH-2',
+  'CSD-1', 'CSD-2',
 ];
 
 
