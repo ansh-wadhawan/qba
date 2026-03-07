@@ -33,13 +33,22 @@ const ALLOWED_DOMAIN = '@iiitn.ac.in';
  * Prevents users from assigning arbitrary strings as their class.
  */
 const VALID_CLASS_IDS = [
-  'CSE-A-1', 'CSE-B-1', 'CSE-C-1',
-  'CSE-A-2', 'CSE-B-2', 'CSE-C-2',
-  'ECE-A-1', 'ECE-B-1',
-  'ECI-A-2', 'ECI-B-2',
-  'CSA-1', 'CSA-2',
-  'CSH-1', 'CSH-2',
-  'CSD-1', 'CSD-2',
+  'CSE-A-1-first-year', 'CSE-A-1-second-year', 'CSE-A-1-third-year',
+  'CSE-B-1-first-year', 'CSE-B-1-second-year', 'CSE-B-1-third-year',
+  'CSE-C-1-first-year', 'CSE-C-1-second-year', 'CSE-C-1-third-year',
+  'CSE-A-2-first-year', 'CSE-A-2-second-year', 'CSE-A-2-third-year',
+  'CSE-B-2-first-year', 'CSE-B-2-second-year', 'CSE-B-2-third-year',
+  'CSE-C-2-first-year', 'CSE-C-2-second-year', 'CSE-C-2-third-year',
+  'ECE-A-1-first-year', 'ECE-A-1-second-year', 'ECE-A-1-third-year',
+  'ECE-B-1-first-year', 'ECE-B-1-second-year', 'ECE-B-1-third-year',
+  'ECI-A-2-first-year', 'ECI-A-2-second-year', 'ECI-A-2-third-year',
+  'ECI-B-2-first-year', 'ECI-B-2-second-year', 'ECI-B-2-third-year',
+  'CSA-1-first-year', 'CSA-1-second-year', 'CSA-1-third-year',
+  'CSA-2-first-year', 'CSA-2-second-year', 'CSA-2-third-year',
+  'CSH-1-first-year', 'CSH-1-second-year', 'CSH-1-third-year',
+  'CSH-2-first-year', 'CSH-2-second-year', 'CSH-2-third-year',
+  'CSD-1-first-year', 'CSD-1-second-year', 'CSD-1-third-year',
+  'CSD-2-first-year', 'CSD-2-second-year', 'CSD-2-third-year',
 ];
 
 /**
