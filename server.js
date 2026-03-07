@@ -9,18 +9,22 @@
  *   2. Connects to MongoDB
  *   3. Registers middleware (CORS, JSON parsing)
  *   4. Mounts route modules
- *   5. Registers centralized error handler
- *   6. Runs a daily cleanup job to remove stale timeline entries
+ *   5. Serves the React frontend build in production
+ *   6. Registers centralized error handler
+ *   7. Initializes global system settings
+ *   8. Runs a daily cleanup job to remove stale timeline entries
  *
  * MAINTAINER NOTES:
  *   - Routes are split into /auth, /timeline, /timetable, and /admin
  *   - Error handler must be registered LAST (after all routes)
  *   - The cleanup interval runs every 24 hours from server start
+ *   - In production, Express serves the built React app from qba-app/dist
  * ============================================================================
  */
 
 require('dotenv').config();
 
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
@@ -32,11 +36,15 @@ const timelineRoutes = require('./routes/timeline');
 const timetableRoutes = require('./routes/timetable');
 const adminRoutes = require('./routes/admin');
 
-// Models (needed for cleanup job)
+// Models
 const Timeline = require('./models/Timeline');
+const SystemSettings = require('./models/SystemSettings');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// Trust the first proxy (Render's reverse proxy) for correct client IP
+app.set('trust proxy', 1);
 
 
 /* ── Middleware ── */
@@ -63,6 +71,17 @@ app.use('/admin', adminRoutes);
 // Health-check endpoint (useful for uptime monitors and deployment checks)
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+
+/* ── Static Frontend (Production) ── */
+
+// In production, serve the pre-built React app from qba-app/dist.
+// The catch-all route ensures client-side routing (React Router) works.
+const distPath = path.join(__dirname, 'qba-app', 'dist');
+app.use(express.static(distPath));
+app.get('{*path}', (_req, res) => {
+  res.sendFile(path.join(distPath, 'index.html'));
 });
 
 
@@ -96,7 +115,21 @@ const cleanupOldTimelines = async () => {
 /* ── Start Server ── */
 
 const start = async () => {
+  // Fail-fast if critical env vars are missing
+  if (!process.env.JWT_SECRET) {
+    console.error('[SERVER] FATAL: JWT_SECRET is not set. Exiting.');
+    process.exit(1);
+  }
+  if (!process.env.GOOGLE_CLIENT_ID) {
+    console.error('[SERVER] FATAL: GOOGLE_CLIENT_ID is not set. Exiting.');
+    process.exit(1);
+  }
+
   await connectDB();
+
+  // Ensure the global SystemSettings document exists
+  await SystemSettings.getSettings();
+  console.log('[SETTINGS] Global settings initialized');
 
   // Run cleanup immediately, then schedule every 24 hours
   cleanupOldTimelines();
