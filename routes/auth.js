@@ -169,7 +169,7 @@ router.patch('/class', authMiddleware, async (req, res) => {
     const user = await User.findByIdAndUpdate(
       req.user.id,
       { classId },
-      { returnDocument: 'after' }
+      { new: true }
     );
 
     if (!user) {

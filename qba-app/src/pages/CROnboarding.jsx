@@ -79,7 +79,7 @@ const CROnboarding = ({ user, token, updateUser, logout }) => {
 
       if (!res.ok) {
         const err = await res.json();
-        throw new Error(err.error || 'Failed to save section');
+        throw new Error(err.message || 'Failed to save section');
       }
 
       const data = await res.json();
@@ -108,7 +108,7 @@ const CROnboarding = ({ user, token, updateUser, logout }) => {
     <div className="cr-onboarding">
       {step === 1 && (
         <div className={`onb-step animate-step-${slideDir}`} key="step1">
-          <button className="onb-back" onClick={() => { logout(); navigate('/login', { replace: true }); }}>
+          <button className="onb-back" onClick={() => logout()}>
             <ArrowLeft size={20} />
           </button>
 
