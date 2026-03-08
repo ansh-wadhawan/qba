@@ -10,7 +10,7 @@
  *   PATCH /auth/class  — Update authenticated user's class/section assignment
  *
  * SECURITY NOTES:
- *   - Only @iiitn.ac.in emails are accepted (institutional domain lock)
+ *   - Domain restriction temporarily removed for testing (any Google account allowed)
  *   - New registrations can be disabled by an admin via SystemSettings
  *   - Banned users receive a 403 response
  * ============================================================================
@@ -25,8 +25,10 @@ const User = require('../models/User');
 const SystemSettings = require('../models/SystemSettings');
 const authMiddleware = require('../middleware/auth');
 
-/** Only emails from this domain are allowed to register/login */
-const ALLOWED_DOMAIN = '@iiitn.ac.in';
+// Domain restriction temporarily removed for testing.
+// This allows any Google account to register.
+// In production, restore: const ALLOWED_DOMAIN = '@iiitn.ac.in';
+// const ALLOWED_DOMAIN = '@iiitn.ac.in';
 
 /**
  * Whitelist of valid classId values.
@@ -58,7 +60,7 @@ const VALID_CLASS_IDS = [
  *
  * Flow:
  *   1. Verify the Google ID token with Google's servers
- *   2. Enforce institutional email domain
+ *   2. (Skipped) Domain restriction disabled for testing
  *   3. Find or create the user in the database
  *   4. Check registration status (if new user)
  *   5. Check ban status
@@ -81,14 +83,16 @@ router.post('/google', async (req, res) => {
     // 1. Verify the Google ID token
     const { name, email } = await verifyGoogleToken(idToken);
 
-    // 2. Enforce institutional email domain
-    if (!email.endsWith(ALLOWED_DOMAIN)) {
-      console.log(`[AUTH] Rejected login: ${email} (wrong domain)`);
-      return res.status(403).json({
-        success: false,
-        message: `Only ${ALLOWED_DOMAIN} emails are allowed.`,
-      });
-    }
+    // 2. Domain restriction temporarily removed for testing.
+    //    Any verified Google account is allowed to register.
+    //    In production, restore the domain check below:
+    // if (!email.endsWith(ALLOWED_DOMAIN)) {
+    //   console.log(`[AUTH] Rejected login: ${email} (wrong domain)`);
+    //   return res.status(403).json({
+    //     success: false,
+    //     message: `Only ${ALLOWED_DOMAIN} emails are allowed.`,
+    //   });
+    // }
 
     // 3. Find existing user
     let user = await User.findOne({ email });
