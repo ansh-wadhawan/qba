@@ -237,7 +237,7 @@ const Login = ({ login }) => {
       window.google.accounts.id.initialize({
         client_id: GOOGLE_CLIENT_ID,
         callback: handleCredentialResponse,
-        hosted_domain: 'iiitn.ac.in'
+        // hosted_domain: 'iiitn.ac.in'
       });
 
       const renderGoogleButton = () => {
