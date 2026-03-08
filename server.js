@@ -35,9 +35,11 @@ const authRoutes = require('./routes/auth');
 const timelineRoutes = require('./routes/timeline');
 const timetableRoutes = require('./routes/timetable');
 const adminRoutes = require('./routes/admin');
+const classTimelineRoutes = require('./routes/classTimeline');
 
 // Models
 const Timeline = require('./models/Timeline');
+const ClassTimeline = require('./models/ClassTimeline');
 const SystemSettings = require('./models/SystemSettings');
 
 const app = express();
@@ -67,6 +69,7 @@ app.use('/auth', authRoutes);
 app.use('/timeline', timelineRoutes);
 app.use('/timetable', timetableRoutes);
 app.use('/admin', adminRoutes);
+app.use('/cr', classTimelineRoutes);
 
 // Health-check endpoint (useful for uptime monitors and deployment checks)
 app.get('/health', (_req, res) => {
@@ -105,6 +108,12 @@ const cleanupOldTimelines = async () => {
 
     if (result.deletedCount > 0) {
       console.log(`[CLEANUP] Removed ${result.deletedCount} old timeline(s)`);
+    }
+
+    // Backup cleanup for expired class timelines (TTL index is primary mechanism)
+    const ctResult = await ClassTimeline.deleteMany({ expiresAt: { $lt: now } });
+    if (ctResult.deletedCount > 0) {
+      console.log(`[CLEANUP] Removed ${ctResult.deletedCount} expired class timeline(s)`);
     }
   } catch (err) {
     console.error('[CLEANUP] Error:', err.message);

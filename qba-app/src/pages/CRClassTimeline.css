@@ -1,0 +1,433 @@
+/*
+ * ============================================================================
+ * CRClassTimeline.css — CR Class Timeline Override Styles
+ * ============================================================================
+ *
+ * Styles for the single-row Gantt chart used by CRs to set a temporary
+ * class-level schedule override. Uses an amber/orange color scheme to
+ * distinguish from the green timetable and teal student schedule.
+ *
+ * NAMING CONVENTION:
+ *   - `.ct-*` prefix for all class timeline elements
+ *   - Bar modifier classes: `.pending`, `.active`, `.dragging`
+ *
+ * SHARED PATTERNS:
+ *   - Gantt chart layout mirrors CRTimetable.css and StudentHome.css
+ * ============================================================================
+ */
+
+/* ── Page Container ── */
+.cr-class-timeline {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+
+/* ── Status Card ── */
+
+.ct-status-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.ct-status-card.pending {
+  background: linear-gradient(135deg, rgba(237, 137, 54, 0.12) 0%, rgba(237, 137, 54, 0.05) 100%);
+  border: 1px solid rgba(237, 137, 54, 0.25);
+}
+
+.ct-status-card.active {
+  background: linear-gradient(135deg, rgba(237, 137, 54, 0.18) 0%, rgba(221, 107, 32, 0.08) 100%);
+  border: 1px solid rgba(237, 137, 54, 0.4);
+}
+
+.ct-status-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.ct-status-card.pending .ct-status-icon {
+  background: rgba(237, 137, 54, 0.15);
+  color: rgba(237, 137, 54, 0.7);
+}
+
+.ct-status-card.active .ct-status-icon {
+  background: rgba(237, 137, 54, 0.2);
+  color: #ed8936;
+}
+
+.ct-status-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ct-status-text h3 {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ct-status-text p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.ct-expiry-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgba(237, 137, 54, 0.15);
+  color: #ed8936;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+/* ── Gantt Container ── */
+
+.ct-gantt-container {
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.ct-gantt-container h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.ct-gantt-hint {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 0 0 12px;
+}
+
+
+/* ── Gantt Chart ── */
+
+.ct-gantt {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  padding: 8px 12px;
+}
+
+
+/* ── Time Axis Header ── */
+
+.ct-gantt-header {
+  display: flex;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--color-surface);
+}
+
+.ct-day-label-header {
+  min-width: 72px;
+  flex-shrink: 0;
+}
+
+.ct-gantt-axis {
+  flex: 1;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.ct-hour-tick {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  text-align: left;
+  position: relative;
+}
+
+.ct-hour-tick span {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+  padding-left: 4px;
+  white-space: nowrap;
+}
+
+
+/* ── Gantt Row ── */
+
+.ct-gantt-row {
+  display: flex;
+  align-items: stretch;
+  min-height: 64px;
+  transition: background-color 0.15s;
+}
+
+.ct-gantt-row:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+
+/* ── Day Label ── */
+
+.ct-day-label {
+  min-width: 72px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ct-day-label span:first-child {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.ct-time-badge {
+  font-size: 10px;
+  color: #ed8936;
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+
+/* ── Track Area ── */
+
+.ct-track-area {
+  flex: 1;
+  position: relative;
+  cursor: crosshair;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.ct-track-area.locked {
+  cursor: default;
+}
+
+
+/* ── Grid Lines ── */
+
+.ct-grid-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+
+/* ── Override Bar ── */
+
+.ct-bar {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  z-index: 1;
+  min-width: 0;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+/* Pending (draft) — amber dashed */
+.ct-bar.pending {
+  background: linear-gradient(135deg, rgba(237, 137, 54, 0.25) 0%, rgba(237, 137, 54, 0.1) 100%);
+  border: 1px dashed rgba(237, 137, 54, 0.5);
+  box-shadow: 0 2px 8px rgba(237, 137, 54, 0.12);
+}
+
+/* Active (saved) — amber solid */
+.ct-bar.active {
+  background: linear-gradient(135deg, rgba(237, 137, 54, 0.3) 0%, rgba(221, 107, 32, 0.15) 100%);
+  border: 1px solid rgba(237, 137, 54, 0.5);
+  box-shadow: 0 2px 8px rgba(237, 137, 54, 0.15);
+}
+
+.ct-bar.active:hover {
+  box-shadow: 0 4px 16px rgba(237, 137, 54, 0.25);
+}
+
+/* Dragging preview — amber pulsing */
+.ct-bar.dragging {
+  background: linear-gradient(135deg, rgba(237, 137, 54, 0.3) 0%, rgba(237, 137, 54, 0.15) 100%);
+  border: 1px dashed rgba(237, 137, 54, 0.6);
+  box-shadow: 0 2px 12px rgba(237, 137, 54, 0.2);
+  animation: ct-pulse-bar 1s ease-in-out infinite alternate;
+}
+
+@keyframes ct-pulse-bar {
+  from { opacity: 0.8; }
+  to   { opacity: 1; }
+}
+
+
+/* ── Bar Label ── */
+
+.ct-bar-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #ed8936;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ── Remove Button ── */
+
+.ct-bar-remove {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  margin-left: 6px;
+  transition: all 0.15s;
+  opacity: 0;
+}
+
+.ct-bar:hover .ct-bar-remove {
+  opacity: 1;
+}
+
+.ct-bar-remove:hover {
+  background: rgba(229, 62, 62, 0.3);
+  color: var(--color-danger);
+}
+
+
+/* ── Empty Hint ── */
+
+.ct-empty-hint {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.15);
+  padding-left: 12px;
+  pointer-events: none;
+}
+
+
+/* ── Action Buttons ── */
+
+.ct-actions {
+  margin-top: 8px;
+}
+
+.ct-save-btn,
+.ct-clear-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.ct-clear-btn {
+  color: #ed8936 !important;
+  border-color: rgba(237, 137, 54, 0.4) !important;
+}
+
+.ct-clear-btn:hover {
+  background: rgba(237, 137, 54, 0.08) !important;
+}
+
+
+/* ── Feedback ── */
+
+.ct-feedback {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  animation: ct-fadeIn 0.2s ease-in;
+}
+
+.ct-feedback.success {
+  color: var(--color-success, #38a169);
+}
+
+.ct-feedback.error {
+  color: var(--color-danger, #e53e3e);
+}
+
+@keyframes ct-fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ── Responsive ── */
+
+@media (max-width: 400px) {
+  .ct-day-label {
+    min-width: 48px;
+    padding: 8px 6px;
+  }
+
+  .ct-day-label span:first-child {
+    font-size: 12px;
+  }
+
+  .ct-hour-tick span {
+    font-size: 9px;
+  }
+
+  .ct-expiry-badge {
+    display: none;
+  }
+}
+
+
+/* ── Spinner (shared) ── */
+
+.cr-class-timeline .spinner {
+  animation: ct-spin 1s linear infinite;
+}
+
+.cr-class-timeline .spin {
+  animation: ct-spin 1s linear infinite;
+}
+
+@keyframes ct-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}

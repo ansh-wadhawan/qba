@@ -12,9 +12,11 @@
  *   deleteUser     — Permanently remove a user account
  *
  * ARCHITECTURE NOTES:
- *   - Demand calculation uses a priority system:
- *     1. Individual Timeline (student submitted for today) takes precedence
- *     2. Class Timetable (CR's default schedule) is the fallback
+ *   - Demand calculation uses a three-tier priority system:
+ *     1. Individual Timeline (student submitted for today) — highest
+ *     2. CR Class Timeline (class-level override for today) — middle
+ *     3. Class Timetable (CR's default weekly schedule) — lowest
+ *   - Expired class timelines are ignored during aggregation
  *   - All user-management actions protect admin accounts from modification
  *   - Admin cannot ban/delete themselves as an additional safeguard
  * ============================================================================
@@ -22,6 +24,7 @@
 
 const User = require('../models/User');
 const Timeline = require('../models/Timeline');
+const ClassTimeline = require('../models/ClassTimeline');
 const Timetable = require('../models/Timetable');
 
 
@@ -80,8 +83,9 @@ const DAY_NAMES = [
  *
  * For each student/CR:
  *   1. If they have a personal Timeline entry for today → use it
- *   2. Otherwise, fall back to the class Timetable default for today's day
- *   3. If neither exists, the student is skipped
+ *   2. If a CR Class Timeline exists for their class today (not expired) → use it
+ *   3. Otherwise, fall back to the class Timetable default for today's day
+ *   4. If none exist, the student is skipped
  *
  * Response shape:
  *   { success, date, dayOfWeek, totalStudents, departures[], returns[] }
@@ -105,10 +109,14 @@ const getDemand = async (req, res) => {
     const queryStart = new Date(Math.min(startOfDay.getTime(), utcMidnight.getTime()));
     const queryEnd = new Date(Math.max(endOfDay.getTime(), utcMidnight.getTime() + 86400000));
 
-    // ── 2. Batch-fetch all required data (3 parallel queries) ──
-    const [students, timelines, timetables] = await Promise.all([
+    // ── 2. Batch-fetch all required data (4 parallel queries) ──
+    const [students, timelines, classTimelines, timetables] = await Promise.all([
       User.find({ role: { $in: ['student', 'cr'] } }).lean(),
       Timeline.find({ date: { $gte: queryStart, $lt: queryEnd } }).lean(),
+      ClassTimeline.find({
+        date: { $gte: queryStart, $lt: queryEnd },
+        expiresAt: { $gt: now },
+      }).lean(),
       Timetable.find({}).lean(),
     ]);
 
@@ -116,6 +124,11 @@ const getDemand = async (req, res) => {
     const timelineByUserId = {};
     for (const tl of timelines) {
       timelineByUserId[tl.userId.toString()] = tl;
+    }
+
+    const classTimelineByClassId = {};
+    for (const ct of classTimelines) {
+      classTimelineByClassId[ct.classId] = ct;
     }
 
     const timetableByClassId = {};
@@ -137,8 +150,13 @@ const getDemand = async (req, res) => {
         // Priority 1: Individual timeline (stores slots as time-strings)
         depSlot = timeToSlot(timeline.departureSlot);
         retSlot = timeToSlot(timeline.returnSlot);
+      } else if (student.classId && classTimelineByClassId[student.classId]) {
+        // Priority 2: CR Class Timeline override (stores slots as integers)
+        const ct = classTimelineByClassId[student.classId];
+        depSlot = ct.departureSlot;
+        retSlot = ct.returnSlot;
       } else if (student.classId) {
-        // Priority 2: Class timetable default
+        // Priority 3: Class timetable default
         const tt = timetableByClassId[student.classId];
         if (tt && tt.weekSchedule && tt.weekSchedule[dayOfWeek]) {
           depSlot = tt.weekSchedule[dayOfWeek].departureSlot;

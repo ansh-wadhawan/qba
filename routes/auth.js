@@ -51,7 +51,7 @@ const VALID_CLASS_IDS = [
   'CSD-2-first-year', 'CSD-2-second-year', 'CSD-2-third-year',
 ];
 
-/**
+/*  *
  * POST /auth/google
  *
  * Authenticates a user via Google OAuth.
@@ -65,9 +65,9 @@ const VALID_CLASS_IDS = [
  *   6. Generate and return a JWT
  *
  * Request body: { idToken: string }
- * Response:     { success: true, token: string, user: object }
- */
-router.post('/google', async (req, res) => {
+  Response:     { success: true, token: string, user: object }
+
+ */router.post('/google', async (req, res) => {
   try {
     const { idToken } = req.body;
 

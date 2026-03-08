@@ -324,3 +324,188 @@
 {
   color: var(--color-primary);
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+ * CLASS TIMELINE OVERRIDE SECTION (CR only)
+ * ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Override Section Wrapper ── */
+.ct-override-section {
+  margin-top: 8px;
+}
+
+/* ── Divider ── */
+.ct-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(237, 137, 54, 0.3), transparent);
+  margin: 20px 0;
+}
+
+/* ── Override Status Card ── */
+.ct-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.ct-status-card.pending {
+  background: linear-gradient(135deg, rgba(237, 137, 54, 0.1) 0%, rgba(237, 137, 54, 0.04) 100%);
+  border: 1px solid rgba(237, 137, 54, 0.2);
+}
+
+.ct-status-card.active {
+  background: linear-gradient(135deg, rgba(237, 137, 54, 0.15) 0%, rgba(221, 107, 32, 0.06) 100%);
+  border: 1px solid rgba(237, 137, 54, 0.35);
+}
+
+.ct-status-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.ct-status-card.pending .ct-status-icon {
+  background: rgba(237, 137, 54, 0.12);
+  color: rgba(237, 137, 54, 0.6);
+}
+
+.ct-status-card.active .ct-status-icon {
+  background: rgba(237, 137, 54, 0.18);
+  color: #ed8936;
+}
+
+.ct-status-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ct-status-text h3 {
+  margin: 0 0 2px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ct-status-text p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.ct-expiry-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: rgba(237, 137, 54, 0.12);
+  color: #ed8936;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+/* ── Override Bar (amber) ── */
+
+.ct-bar-override.pending {
+  background: linear-gradient(135deg, rgba(237, 137, 54, 0.25) 0%, rgba(237, 137, 54, 0.1) 100%) !important;
+  border: 1px dashed rgba(237, 137, 54, 0.5) !important;
+  box-shadow: 0 2px 8px rgba(237, 137, 54, 0.12) !important;
+}
+
+.ct-bar-override.active {
+  background: linear-gradient(135deg, rgba(237, 137, 54, 0.3) 0%, rgba(221, 107, 32, 0.15) 100%) !important;
+  border: 1px solid rgba(237, 137, 54, 0.5) !important;
+  box-shadow: 0 2px 8px rgba(237, 137, 54, 0.15) !important;
+}
+
+.ct-bar-override.active:hover {
+  box-shadow: 0 4px 16px rgba(237, 137, 54, 0.25) !important;
+}
+
+.ct-bar-dragging {
+  background: linear-gradient(135deg, rgba(237, 137, 54, 0.3) 0%, rgba(237, 137, 54, 0.15) 100%) !important;
+  border: 1px dashed rgba(237, 137, 54, 0.6) !important;
+  box-shadow: 0 2px 12px rgba(237, 137, 54, 0.2) !important;
+  animation: ct-pulse 1s ease-in-out infinite alternate !important;
+}
+
+@keyframes ct-pulse {
+  from { opacity: 0.8; }
+  to   { opacity: 1; }
+}
+
+.ct-bar-label-override {
+  color: #ed8936 !important;
+}
+
+/* ── Override Time Badge ── */
+.ct-time-badge-inline {
+  font-size: 10px;
+  color: #ed8936;
+  margin-top: 2px;
+  font-weight: 500;
+}
+
+
+/* ── Override Action Buttons ── */
+
+.ct-save-btn,
+.ct-clear-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.ct-clear-btn {
+  color: #ed8936 !important;
+  border-color: rgba(237, 137, 54, 0.4) !important;
+}
+
+.ct-clear-btn:hover {
+  background: rgba(237, 137, 54, 0.08) !important;
+}
+
+
+/* ── Override Feedback ── */
+
+.ct-feedback {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  animation: ct-fadeIn 0.2s ease-in;
+}
+
+.ct-feedback.success {
+  color: var(--color-success);
+}
+
+.ct-feedback.error {
+  color: var(--color-danger);
+}
+
+@keyframes ct-fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 400px) {
+  .ct-expiry-badge {
+    display: none;
+  }
+}
